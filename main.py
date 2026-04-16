@@ -14,9 +14,10 @@ class MainWindow(QtWidgets.QMainWindow):
         try:
             distance = float(self.txt_distance.text())
             velocity = float(self.txt_vel.text())
+            t = int(self.txt_time.text())
             print(distance,velocity)
             self.progress_bar.setValue(0)
-            self.sub_process = SubProcess(distance, velocity)
+            self.sub_process = SubProcess(distance, velocity, t)
             self.sub_process.update_value.connect(self.update_progress_bar)
             self.sub_process.start()
 
